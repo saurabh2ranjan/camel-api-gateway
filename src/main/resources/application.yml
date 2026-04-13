@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: camel-api-gateway
+
+camel:
+  springboot:
+    name: CamelApiGateway
+  servlet:
+    mapping:
+      context-path: /api/*    # all REST DSL routes served under /api/
+  component:
+    servlet:
+      mapping-path: /api/*
+
+# Downstream service URLs — swap these for real services or WireMock in tests
+gateway:
+  services:
+    order-service: http://localhost:8081
+    inventory-service: http://localhost:8082
+    user-service: http://localhost:8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,camel
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.apache.camel: INFO
+    com.gateway: DEBUG

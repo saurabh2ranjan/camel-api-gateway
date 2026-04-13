@@ -1,0 +1,20 @@
+camel:
+  springboot:
+    name: CamelApiGateway
+  servlet:
+    mapping:
+      context-path: /api/*
+  component:
+    servlet:
+      mapping-path: /api/*
+
+gateway:
+  services:
+    order-service: http://localhost:8081
+    inventory-service: http://localhost:8082
+    user-service: http://localhost:8083
+
+logging:
+  level:
+    org.apache.camel: WARN
+    com.gateway: DEBUG
